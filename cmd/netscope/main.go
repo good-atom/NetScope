@@ -19,8 +19,9 @@ import (
 
 func main() {
 	cfg := server.Config{
-		Address: env("NETSCOPE_ADDR", ":8080"),
-		WebDir:  env("NETSCOPE_WEB_DIR", "./frontend/dist"),
+		Address:            env("NETSCOPE_ADDR", ":8080"),
+		WebDir:             env("NETSCOPE_WEB_DIR", "./frontend/dist"),
+		CORSAllowedOrigins: csvEnv("NETSCOPE_CORS_ORIGINS"),
 	}
 
 	collector := monitor.NewCollector(monitor.Config{
@@ -73,6 +74,22 @@ func durationEnv(key string, fallback time.Duration) time.Duration {
 		return fallback
 	}
 	return parsed
+}
+
+func csvEnv(key string) []string {
+	value := os.Getenv(key)
+	if value == "" {
+		return nil
+	}
+	var result []string
+	for _, part := range strings.Split(value, ",") {
+		trimmed := strings.TrimSpace(part)
+		if trimmed == "" || trimmed == "*" {
+			continue
+		}
+		result = append(result, trimmed)
+	}
+	return result
 }
 
 func logListenAddresses(address string) {

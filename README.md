@@ -78,8 +78,8 @@ On startup NetScope prints exact addresses:
 
 ```text
 Open locally: http://127.0.0.1:8080
-Open from LAN (recommended, en0): http://192.168.1.140:8080
-Open from LAN (extra interface, utun4): http://10.8.1.6:8080
+Open from LAN (recommended, en0): http://192.168.1.50:8080
+Open from LAN (extra interface, utun4): http://10.8.0.2:8080
 ```
 
 Open the `Open from LAN (recommended, ...)` address from any phone, laptop, or
@@ -120,6 +120,7 @@ correct interface and ARP data.
 | `NETSCOPE_INTERVAL` | `3s` | Collection interval |
 | `NETSCOPE_OFFLINE_AFTER` | `90s` | Delay before a missing device turns red |
 | `NETSCOPE_RETENTION` | `10m` | Time to retain inactive devices |
+| `NETSCOPE_CORS_ORIGINS` | empty | Optional comma-separated allowlist for cross-origin browser access. Wildcard CORS is intentionally disabled. |
 
 ## API
 
@@ -135,3 +136,7 @@ devices, router health, and collector state.
 
 NetScope is intentionally passive. It reads local interface counters and the
 host ARP/neighbor table. Use it only on networks you own or administer.
+
+The API is intended for same-origin use through the bundled frontend. Cross-
+origin browser access is disabled by default because snapshots can reveal local
+device names, MAC addresses, IP addresses, gateway state, and traffic metadata.
