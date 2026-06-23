@@ -1,0 +1,15 @@
+services:
+  netscope:
+    build:
+      context: .
+    container_name: netscope
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      NETSCOPE_ADDR: ":8080"
+      NETSCOPE_WEB_DIR: "/app/web"
+      NETSCOPE_INTERVAL: "3s"
+      NETSCOPE_OFFLINE_AFTER: "90s"
+      NETSCOPE_RETENTION: "10m"
+    cap_add:
+      - NET_RAW
