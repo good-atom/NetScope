@@ -1,4 +1,5 @@
 # NetScope
+<img width="3420" height="1496" alt="image" src="https://github.com/user-attachments/assets/a60bc1b7-ccc7-42c0-b10e-2ddf10650018" />
 
 NetScope is a local-first dashboard for current interface traffic, internet
 latency, gateway health, routers, and devices visible in the host neighbor
